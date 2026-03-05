@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FlyBy – FlySight Track Viewer</title>
+
+  <!-- Leaflet -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
+
+  <!-- App styles -->
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+
+  <!-- ── Header ─────────────────────────────────────────────────────────── -->
+  <header id="app-header">
+    <div class="header-brand">
+      <span class="logo" aria-hidden="true">✈</span>
+      <h1>FlyBy</h1>
+      <span class="tagline">FlySight Multi-Track Viewer</span>
+    </div>
+    <label id="add-files-btn" class="btn" title="Add more tracks">
+      + Add Files
+      <input type="file" id="file-input-header" accept=".csv,.flys,.txt" multiple hidden />
+    </label>
+  </header>
+
+  <!-- ── Drop zone (shown when no tracks are loaded) ────────────────────── -->
+  <div id="drop-zone" class="active" role="region" aria-label="File drop zone">
+    <div class="drop-zone-content">
+      <div class="drop-icon" aria-hidden="true">📡</div>
+      <h2>Load FlySight Tracks</h2>
+      <p>Drag &amp; drop FlySight CSV files here, or click to browse</p>
+      <label class="btn btn-primary">
+        Choose Files
+        <input type="file" id="file-input-main" accept=".csv,.flys,.txt" multiple hidden />
+      </label>
+      <p class="hint">Supports FlySight v1 and v2 CSV format &middot; Multiple tracks supported</p>
+    </div>
+  </div>
+
+  <!-- ── Main app layout (hidden until tracks are loaded) ───────────────── -->
+  <div id="app-main" class="hidden">
+    <div id="map-container">
+      <div id="map"></div>
+    </div>
+    <aside id="sidebar" aria-label="Track list">
+      <div id="track-list"></div>
+    </aside>
+  </div>
+
+  <!-- ── Charts section ─────────────────────────────────────────────────── -->
+  <div id="charts-section" class="hidden">
+    <div class="chart-tabs" role="tablist" aria-label="Chart metric">
+      <button class="tab-btn active" data-chart="altitude"   role="tab" aria-selected="true">Altitude</button>
+      <button class="tab-btn"        data-chart="hspeed"    role="tab" aria-selected="false">Horiz. Speed</button>
+      <button class="tab-btn"        data-chart="vspeed"    role="tab" aria-selected="false">Vert. Speed</button>
+      <button class="tab-btn"        data-chart="glide"     role="tab" aria-selected="false">Glide Ratio</button>
+    </div>
+    <div class="chart-wrapper">
+      <canvas id="main-chart" role="img" aria-label="Flight data chart"></canvas>
+    </div>
+  </div>
+
+  <!-- ── Scripts ────────────────────────────────────────────────────────── -->
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+  <script src="js/parser.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
